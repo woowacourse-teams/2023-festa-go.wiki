@@ -8,7 +8,7 @@ Welcome to the 2023-festa-go wiki!
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |[푸우](https://github.com/BGuga)|[글렌](https://github.com/seokjin8678)|[애쉬](https://github.com/xxeol2)|[오리](https://github.com/carsago)|[베르](https://github.com/SeongHoonC)|[해시](https://github.com/EmilyCh0)|[아크](https://github.com/re4rk)|
 
-[팀원 설명서](https://github.com/woowacourse-teams/2023-festa-go/wiki/%5B6.30%5D-%EB%82%98-%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C%08)
+[스태프 상세소개](https://github.com/woowacourse-teams/2023-festa-go/wiki/%5B6.30%5D-%EB%82%98-%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C%08)
 
 
 ## 공연 관람시 주의사항
