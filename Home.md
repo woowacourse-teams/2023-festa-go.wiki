@@ -1,5 +1,3 @@
-Welcome to the 2023-festa-go wiki!
-
 [[6.29] 킥오프 미팅](https://github.com/woowacourse-teams/2023-festa-go/wiki/%5B6.29%5D-%ED%82%A5%EC%98%A4%ED%94%84-%EB%AF%B8%ED%8C%85)
 
 
@@ -11,7 +9,7 @@ Welcome to the 2023-festa-go wiki!
 #### [스태프 상세소개](https://github.com/woowacourse-teams/2023-festa-go/wiki/%5B6.30%5D-%EB%82%98-%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C%08)
 
 
-## 공연 관람시 주의사항
+## ⛔️ 공연 관람시 주의사항
 > 페스타고 팀의 그라운드 룰을 소개합니다.
 ### ⏰ 공연 입장시간 지켜주세요!
 
