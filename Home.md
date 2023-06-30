@@ -2,10 +2,12 @@ Welcome to the 2023-festa-go wiki!
 
 [[6.29] 킥오프 미팅](https://github.com/woowacourse-teams/2023-festa-go/wiki/%5B6.29%5D-%ED%82%A5%EC%98%A4%ED%94%84-%EB%AF%B8%ED%8C%85)
 
-### ⭐️ 팀원을 소개합니다
-|![](https://github.com/cl8d.png?size=100)|![](https://avatars.githubusercontent.com/u/103228463?v=4)|![](https://github.com/bguga.png?size=100)|![](https://github.com/nuyh99.png?size=100)|![](https://github.com/wonyongChoi05.png?size=100)|![](https://github.com/donghae-kim.png?size=100)|
-|:-:|:-:|:-:|:-:|:-:|:-:|
-|[져니](https://github.com/cl8d)|[스플릿](https://github.com/splitCoding)|[푸우](https://github.com/bguga)|[연어](https://github.com/nuyh99)|[베베](https://github.com/wonyongChoi05)|[오션](https://github.com/donghae-kim) 
+
+### 🎉 축제 스태프를 소개합니다
+|![](https://avatars.githubusercontent.com/u/103228463?v=4&size=100)|![](https://avatars.githubusercontent.com/u/116627736?v=4&size=100)|![](https://avatars.githubusercontent.com/u/71129059?v=4&size=100)|![](https://avatars.githubusercontent.com/u/100915276?v=4&size=100)|![](https://avatars.githubusercontent.com/u/108349655?v=4&size=100)|![](https://avatars.githubusercontent.com/u/67777523?v=4&size=100)|![](https://avatars.githubusercontent.com/u/37167652?v=4&size=100)|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|[푸우](https://github.com/BGuga)|[글렌](https://github.com/seokjin8678)|[애쉬](https://github.com/xxeol2)|[오리](https://github.com/carsago)|[베르](https://github.com/SeongHoonC)|[해시](https://github.com/EmilyCh0)|[아크](https://github.com/re4rk)|
+
 
 ## 공연 관람시 주의사항
 > 페스타고 팀의 그라운드 룰을 소개합니다.
