@@ -8,6 +8,7 @@ Welcome to the 2023-festa-go wiki!
 |[져니](https://github.com/cl8d)|[스플릿](https://github.com/splitCoding)|[푸우](https://github.com/bguga)|[연어](https://github.com/nuyh99)|[베베](https://github.com/wonyongChoi05)|[오션](https://github.com/donghae-kim) 
 
 ## 공연 관람시 주의사항
+> 페스타고 팀의 그라운드 룰을 소개합니다.
 ### ⏰ 공연 입장시간 지켜주세요!
 
 시간은 금이다! 지각하지 말아요.
