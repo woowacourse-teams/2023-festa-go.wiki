@@ -1,3 +1,125 @@
+# 안드로이드 코틀린 컨벤션
+
+# **Kotlin**
+
+~~아래 정의되어 있는 가이드외에는 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)를 따른다.~~
+
+[https://kotlinlang.org/docs/coding-conventions.html](https://kotlinlang.org/docs/coding-conventions.html)
+
+## **Parameter/Argument**
+
+### Parameter 순서
+
+- Context류의 parameter를 가장 앞에 위치한다.
+    
+    (Context, Activity, Fragment, View등)
+    
+- Callback류의 parameter를 가장 뒤에 위치한다.
+    
+    (XXXListener, XXXCallback, XXXSubject등)
+    
+
+```kotlin
+getTicket(context: Context, hashId: Int): Ticket
+loadTicket(context: Context, hashId: Int, listener: TicketListener): Unit
+```
+
+### Key
+
+- Key-Value로 활용되는 컴포넌트들의 Key는 `val KEY_XXX: String`로 정의한다.
+- Key로 정의된 이름의 String값은 동일하게 맞춰준다.
+
+```kotlin
+const val KEY_HASH_ID = "KEY_HASH_ID"
+const val KEY_TICKET = "KEY_TICKET"
+```
+
+### Key with Activity/Fragment
+
+### Activity
+
+- Activity Intent에 `KEY_`를 넣어주는 경우, 해당 Activity에 `startActivity()` 혹은 `getIntent()`를 구현하고 이를 사용한다.
+- putExtra는 apply를 사용한다.
+
+```kotlin
+companion object {
+    fun startActivity(context: Context, @DrawableRes posterResourceId: Int) {
+        val intent = Intent(context, TicketDetailActivity::class.java).apply{
+          putExtra(KEY_POSTER_RESOURCE_ID, posterResourceId)
+        }
+        context.startActivity(intent)
+    }
+}
+```
+
+```kotlin
+companion object {
+    fun getIntent(context: Context, festaId: String, festaName: String): Intent {
+        return Intent(context, SelectTicketActivity::class.java).apply{
+          putExtra(KEY_FESTA_ID, festaId)
+          putExtra(KEY_FESTA_NAME, festaName)
+        }
+    }
+}
+
+```
+
+### Fragment
+
+- Fragment에 `KEY_`를 넣어주는 경우, 해당 Fragment에 `newInstance()`를 구현하고 이를 사용한다.
+- Fragment 생성자의 Parameter로 넘기지 않는다.
+    
+    [Best Practice to Instantiate Fragments with Arguments in Android](https://gunhansancar.com/best-practice-to-instantiate-fragments-with-arguments-in-android/)
+    
+
+```kotlin
+companion object{
+    fun newInstance(user: User): UserFragment {
+		val fragment = UserFragment()
+		fragment.arguments = Bundle().apply{
+			putParcelable(KEY_USER, user)
+		}
+		return fragment
+    }
+}
+```
+
+### 기타
+
+- `startActivity()` / `getIntent()` / `newInstance()`에서 쓰이는 Key는 항상 `private val`로 만든다.
+
+## **Line**
+
+- 1줄에 100자를 넘지 않도록 작성한다.
+- 코드간의 간격은 2줄이상 간격이 발생하지 않도록 한다.(최대 1줄 줄바꿈)
+- 파라미터 개수와 상관없이 100자 이상이면 개행한다.
+
+### Parameter
+
+- 파라미터가 2개 이상이면 이름을 명시한다.
+- 줄바꿈이 필요하면 모든 파라미터를 줄바꿈한다.
+
+### Method chain
+
+- Builder등 여러 함수를 chaining으로 사용하면서 줄바꿈이 필요한 경우, `.`전에 줄바꿈한다.
+
+```kotlin
+ImageLoader.load(user.getProfileUrl())
+        .placeholder(R.drawable.img_user_placeholder)
+        .fitCenter()
+        .into(binding.ivUser)
+```
+
+## **Util/Extension**
+
+- 특정기능을 수행하거나 상태를 관리하거나 분리되어 동작을 수행하는 클래스에 대한 사용처별 이름을 정의한다.
+
+### Util
+
+- `val AAA`등으로 쓰이는 여러곳에서 사용되는 util성 기능을 모아둔 오브젝트
+- `aa.bb.cc.util` 패키지에 모두 모아둔다.
+- 예) `DateFormatUtil`, `PixelUtil`, `BitmapUtil`
+
 ## **Naming Rules**
 
 ### Package
