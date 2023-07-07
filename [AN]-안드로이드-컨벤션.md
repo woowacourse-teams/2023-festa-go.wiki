@@ -1,11 +1,4 @@
 # 안드로이드 코틀린 컨벤션
-
-# **Kotlin**
-
-~~아래 정의되어 있는 가이드외에는 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)를 따른다.~~
-
-[https://kotlinlang.org/docs/coding-conventions.html](https://kotlinlang.org/docs/coding-conventions.html)
-
 ## **Parameter/Argument**
 
 ### Parameter 순서
