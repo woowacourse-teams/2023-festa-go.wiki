@@ -1,5 +1,3 @@
-# 안드로이드 코틀린 컨벤션
-
 ## **Parameter 순서**
 
 - Context류의 parameter를 가장 앞에 위치한다.
