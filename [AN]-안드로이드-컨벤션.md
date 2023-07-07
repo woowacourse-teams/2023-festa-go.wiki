@@ -1,53 +1,186 @@
-<h2><strong>Naming Rules</strong></h2>
-<h3>Package</h3>
-<ul>
-<li>패키지 이름은 소문자로 작성한다. 연결된 단어를 붙여서 사용해야 하는 경우 모두 소문자로 작성한다.</li>
-</ul>
-<pre><code>package com.festago.domain
-</code></pre>
-<ul>
-<li>camelCase 사용 금지, underscore(<code>_</code>) 사용 금지</li>
-</ul>
-<pre><code>// WRONG!
+## **Naming Rules**
+
+### Package
+
+- 패키지 이름은 소문자로 작성한다. 연결된 단어를 붙여서 사용해야 하는 경우 모두 소문자로 작성한다.
+
+```
+package com.festago.domain
+```
+
+- camelCase 사용 금지, underscore(`_`) 사용 금지
+
+```
+// WRONG!
 package com.festa_go.domain
 // WRONG!
 package com.festaGo.domain
-</code></pre>
-<h3>함수 이름</h3>
+```
 
+### 함수 이름
 
-format | 설명
--- | --
-load<MODEL_NAME>() | 서버에서 데이터 불러올 때
-save<MODEL_NAME>() | 서버에 저장할 때
-get<MODEL_NAME>() | 리턴값이 있는 데이터를 불러올 때
-find<MODEL_NAME>() | 특정 객체를 찾을 때
-get<MODEL_NAME>s() | 복수형을 가져올 때 s 붙이기
-init<WHAT>() | 한 번만 초기화할 때
-setUp<WHAT>() | 여러번 초기화(세팅)할 때
+| format | 설명 |
+| --- | --- |
+| load<MODEL_NAME>() | 서버에서 데이터 불러올 때 |
+| save<MODEL_NAME>() | 서버에 저장할 때 |
+| get<MODEL_NAME>() | 리턴값이 있는 데이터를 불러올 때 |
+| find<MODEL_NAME>() | 특정 객체를 찾을 때 |
+| get<MODEL_NAME>s() | 복수형을 가져올 때 s 붙이기 |
+| init<WHAT>() | 한 번만 초기화할 때 |
+| setUp<WHAT>() | 여러번 초기화(세팅)할 때 |
 
+## **Class**
 
-<h2><strong>String-array</strong></h2>
-<ul>
-<li>name = <code>&lt;ARRAY_NAME&gt;_array</code></li>
-</ul>
-<h3>예시</h3>
-<ul>
-<li><code>main_permission_dialog_camera_title</code>: 카메라권한을 요구하는 Dialog의 제목</li>
-<li><code>main_permission_dialog_camera_description</code>: 카메라권한을 요구하는 Dialog의 설명내용</li>
-<li><code>all_yes</code>: 네</li>
-<li><code>all_ok_understand</code>: 여러 Dialog에서 <code>네, 알겠습니다</code>로 쓰이는 공통의 텍스트</li>
-</ul>
-<h3>문단</h3>
-<ul>
-<li>문단형태의 긴 문자열로 개행(<code>\\\\n</code>)이 필요한 경우, <code>\\\\n</code>을 다음줄의 앞에 쓴다.</li>
-</ul>
-<pre><code> &lt;string name=&quot;sample&quot;&gt;문단 첫번째줄
-        \\n문단 두번째줄
-        \\n문단 세번째줄&lt;/string&gt;
-</code></pre>
-<h2><strong>기타 규칙</strong></h2>
-<h3>상수</h3>
-<ul>
-<li>모두 대문자로 SNAKE_CASE 로 작성한다.</li>
-</ul>
+| format | class 종류 |
+| --- | --- |
+| <PRODUCT_NAME>Application.kt | application |
+| <NAME>Activity.kt | activity |
+| <NAME>Adapter.kt | adapter |
+| <NAME>Fragment.kt | fragment |
+| <NAME>.kt | model |
+| <NAME>Provider.kt | content provider |
+| <NAME>Service.kt | service |
+| <NAME>Receiver.kt | broadcast receiver |
+| <NAME>Utils.kt | utility |
+| <NAME>View.kt | custom view |
+
+# **Resource**
+
+## **Layout**
+
+| format | layout |
+| --- | --- |
+| activity_<ACTIVITY_NAME>.xml | Activity layout |
+| fragment_<FRAGMENT_NAME>.xml | Fragment layout |
+| dialog_<DIALOG_NAME>.xml | Dialog layout |
+| view_<VIEW_NAME>.xml | CustomView layout |
+| item_<PARENT__NAME>.xml | RecyclerView, GridView, ListView등의각 항목에 해당하는 layout |
+| layout_<LAYOUT_NAME>.xml | re-useable layout |
+
+## **Menu**
+
+| format | 설명 |
+| --- | --- |
+| <MENU_NAME>.xml | option menu |
+| popup_<MENU_NAME>.xml | popup menu |
+
+## **ID**
+
+- `<WHAT><DESCRIPTION>` (**CamelCase로 작성**한다)
+- View의 대문자를 축약하여 `<WHAT>`의 Prefix로 사용한다.
+- 아래 이름규칙을 적용한다.
+1. Android의 View는 CamelCase의 대문자를 축약한 형태로 정한다.
+
+`TextView -> tv`
+
+2. 만약 View의 이름이 Space, Switch와 같이 1개의 대문자만 존재한다면 모두 소문자인 아이디로 정한다.
+
+`Switch -> switch`
+
+(만약 1개의 xml에 같은 여러 CustomView가 존재한다면 `<WHAT>_<DESCRIPTION>`의 형태로 정한다.)
+
+3. 아래표에 해당 View의 Prefix가 정의되어 있지 않다면 팀에서 상의해서 이름을 정한뒤 추가한다.
+
+### WHAT
+
+| Prefix | View |
+| --- | --- |
+| tv | TextView |
+| iv | ImageView |
+| cb | CheckBox |
+| rv | RecyclerView |
+| et | EditText |
+| nsv | NestedScrollView |
+| switch | Switch |
+
+## **Drawable**
+
+- `<WHAT>(_<WHERE>)_<DESCRIPTION>(_<SIZE>)`
+- 이미지가 여러군데에서 활용될 경우, `<WHERE>`는 생략 가능하다.
+- 이미지의 크기가 1개밖에 없는 경우, `<SIZE>`는 생략 가능하다.
+
+### What
+
+| Prefix | 설명 |
+| --- | --- |
+| btn_ | 버튼으로 쓰이는 이미지 |
+| ic_ | 버튼이 아닌 화면에 보여지는 이미지 |
+| bg_ | 버튼이 아닌 화면에 보여지는 이미지 |
+| img_ | 실제사진이거나 아이콘형태가 아닌 일러스트형태의 이미지 |
+| div_ | divider로 활용되는 이미지 |
+
+### Selector
+
+- selector xml 이름은 drawable 명명 규칙을 따른다.
+- 배경이나 버튼에서 View의 상태에 따라서 drawable이 변해야 하는 경우에 대한 이름은 아래와 같다.
+
+| Suffix | 상태 |
+| --- | --- |
+| _normal | Normal |
+| _pressed | Pressed |
+| _focused | Focused |
+| _disabled | Disabled |
+| _selected | Selected |
+
+## **Dimension**
+
+- 여러 군데에서 재사용되는 개념이라면 변수로 정의해서 `@dimen/xxx`와 같이 사용
+- 그렇지 않다면 명시적으로 `16dp`와 같이 작성
+
+### Margin/Padding
+
+| name format | 종류 |
+| --- | --- |
+| space_<NAME> | margin, padding |
+| <WHERE>_<DESCRIPTION>_<WHAT> | 특정 화면에서 위의 값을 따르지 않는경우 |
+
+## **String**
+
+- name = `<WHERE>_<WHAT>_<DESCRIPTION>`
+- `<WHERE>`는 패키지 이름이다.
+- 여러 패키지에서 사용될 예정이면 `<WHERE>`는 `all` 이다.
+
+| what | 설명 |
+| --- | --- |
+| title | ActionBar title |
+| action | ActionBar button text |
+| tab | ActionBar.Tab text |
+| btn | button |
+| empty | empty view |
+| hint | the of EditText/ AutoCompleteTextView |
+| label | static TextView |
+| toast | toast |
+| dialog_title | dialog |
+| dialog_msg | dialog |
+| dialog_action | dialog button |
+| msg | log or some other stuff |
+| contextual | contextual menu item |
+| popup | popup menu item |
+| error | error message |
+
+## **String-array**
+
+- name = `<ARRAY_NAME>_array`
+
+### 예시
+
+- `main_permission_dialog_camera_title`: 카메라권한을 요구하는 Dialog의 제목
+- `main_permission_dialog_camera_description`: 카메라권한을 요구하는 Dialog의 설명내용
+- `all_yes`: 네
+- `all_ok_understand`: 여러 Dialog에서 `네, 알겠습니다`로 쓰이는 공통의 텍스트
+
+### 문단
+
+- 문단형태의 긴 문자열로 개행(`\\n`)이 필요한 경우, `\\n`을 다음줄의 앞에 쓴다.
+
+```
+ <string name="sample">문단 첫번째줄
+        \n문단 두번째줄
+        \n문단 세번째줄</string>
+```
+
+## **기타 규칙**
+
+### 상수
+
+- 모두 대문자로 SNAKE_CASE 로 작성한다.
