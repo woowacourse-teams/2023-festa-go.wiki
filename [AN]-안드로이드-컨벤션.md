@@ -1,7 +1,6 @@
 # 안드로이드 코틀린 컨벤션
-## **Parameter/Argument**
 
-**Parameter 순서**
+## **Parameter 순서**
 
 - Context류의 parameter를 가장 앞에 위치한다.
     
@@ -12,9 +11,10 @@
     (XXXListener, XXXCallback, XXXSubject등)
     
 
-```kotlin
+```
 getTicket(context: Context, hashId: Int): Ticket
 loadTicket(context: Context, hashId: Int, listener: TicketListener): Unit
+
 ```
 
 **Key**
@@ -22,17 +22,18 @@ loadTicket(context: Context, hashId: Int, listener: TicketListener): Unit
 - Key-Value로 활용되는 컴포넌트들의 Key는 `val KEY_XXX: String`로 정의한다.
 - Key로 정의된 이름의 String값은 동일하게 맞춰준다.
 
-```kotlin
+```
 const val KEY_HASH_ID = "KEY_HASH_ID"
 const val KEY_TICKET = "KEY_TICKET"
+
 ```
 
-### Activity
+## Activity
 
 - Activity Intent에 `KEY_`를 넣어주는 경우, 해당 Activity에 `startActivity()` 혹은 `getIntent()`를 구현하고 이를 사용한다.
 - putExtra는 apply를 사용한다.
 
-```kotlin
+```
 companion object {
     fun startActivity(context: Context, @DrawableRes posterResourceId: Int) {
         val intent = Intent(context, TicketDetailActivity::class.java).apply{
@@ -41,9 +42,10 @@ companion object {
         context.startActivity(intent)
     }
 }
+
 ```
 
-```kotlin
+```
 companion object {
     fun getIntent(context: Context, festaId: String, festaName: String): Intent {
         return Intent(context, SelectTicketActivity::class.java).apply{
@@ -55,7 +57,7 @@ companion object {
 
 ```
 
-### Fragment
+## Fragment
 
 - Fragment에 `KEY_`를 넣어주는 경우, 해당 Fragment에 `newInstance()`를 구현하고 이를 사용한다.
 - Fragment 생성자의 Parameter로 넘기지 않는다.
@@ -63,7 +65,7 @@ companion object {
     [Best Practice to Instantiate Fragments with Arguments in Android](https://gunhansancar.com/best-practice-to-instantiate-fragments-with-arguments-in-android/)
     
 
-```kotlin
+```
 companion object{
     fun newInstance(user: User): UserFragment {
 		val fragment = UserFragment()
@@ -73,9 +75,10 @@ companion object{
 		return fragment
     }
 }
+
 ```
 
-### 기타
+## 기타
 
 - `startActivity()` / `getIntent()` / `newInstance()`에서 쓰이는 Key는 항상 `private val`로 만든다.
 
@@ -85,27 +88,28 @@ companion object{
 - 코드간의 간격은 2줄이상 간격이 발생하지 않도록 한다.(최대 1줄 줄바꿈)
 - 파라미터 개수와 상관없이 100자 이상이면 개행한다.
 
-### Parameter
+**Parameter**
 
 - 파라미터가 2개 이상이면 이름을 명시한다.
 - 줄바꿈이 필요하면 모든 파라미터를 줄바꿈한다.
 
-### Method chain
+**Method chain**
 
 - Builder등 여러 함수를 chaining으로 사용하면서 줄바꿈이 필요한 경우, `.`전에 줄바꿈한다.
 
-```kotlin
+```
 ImageLoader.load(user.getProfileUrl())
         .placeholder(R.drawable.img_user_placeholder)
         .fitCenter()
         .into(binding.ivUser)
+
 ```
 
 ## **Util/Extension**
 
 - 특정기능을 수행하거나 상태를 관리하거나 분리되어 동작을 수행하는 클래스에 대한 사용처별 이름을 정의한다.
 
-### Util
+**Util**
 
 - `val AAA`등으로 쓰이는 여러곳에서 사용되는 util성 기능을 모아둔 오브젝트
 - `aa.bb.cc.util` 패키지에 모두 모아둔다.
@@ -113,12 +117,13 @@ ImageLoader.load(user.getProfileUrl())
 
 ## **Naming Rules**
 
-### Package
+**Package**
 
 - 패키지 이름은 소문자로 작성한다. 연결된 단어를 붙여서 사용해야 하는 경우 모두 소문자로 작성한다.
 
 ```
 package com.festago.domain
+
 ```
 
 - camelCase 사용 금지, underscore(`_`) 사용 금지
@@ -128,9 +133,10 @@ package com.festago.domain
 package com.festa_go.domain
 // WRONG!
 package com.festaGo.domain
+
 ```
 
-### 함수 이름
+**함수 이름**
 
 | format | 설명 |
 | --- | --- |
@@ -157,7 +163,7 @@ package com.festaGo.domain
 | <NAME>Utils.kt | utility |
 | <NAME>View.kt | custom view |
 
-# **Resource**
+## **Resource Naming Rules**
 
 ## **Layout**
 
@@ -186,15 +192,15 @@ package com.festaGo.domain
 
 `TextView -> tv`
 
-2. 만약 View의 이름이 Space, Switch와 같이 1개의 대문자만 존재한다면 모두 소문자인 아이디로 정한다.
+1. 만약 View의 이름이 Space, Switch와 같이 1개의 대문자만 존재한다면 모두 소문자인 아이디로 정한다.
 
 `Switch -> switch`
 
 (만약 1개의 xml에 같은 여러 CustomView가 존재한다면 `<WHAT>_<DESCRIPTION>`의 형태로 정한다.)
 
-3. 아래표에 해당 View의 Prefix가 정의되어 있지 않다면 팀에서 상의해서 이름을 정한뒤 추가한다.
+1. 아래표에 해당 View의 Prefix가 정의되어 있지 않다면 팀에서 상의해서 이름을 정한뒤 추가한다.
 
-### WHAT
+**WHAT**
 
 | Prefix | View |
 | --- | --- |
@@ -212,7 +218,7 @@ package com.festaGo.domain
 - 이미지가 여러군데에서 활용될 경우, `<WHERE>`는 생략 가능하다.
 - 이미지의 크기가 1개밖에 없는 경우, `<SIZE>`는 생략 가능하다.
 
-### What
+**What**
 
 | Prefix | 설명 |
 | --- | --- |
@@ -222,7 +228,7 @@ package com.festaGo.domain
 | img_ | 실제사진이거나 아이콘형태가 아닌 일러스트형태의 이미지 |
 | div_ | divider로 활용되는 이미지 |
 
-### Selector
+**Selector**
 
 - selector xml 이름은 drawable 명명 규칙을 따른다.
 - 배경이나 버튼에서 View의 상태에 따라서 drawable이 변해야 하는 경우에 대한 이름은 아래와 같다.
@@ -240,12 +246,12 @@ package com.festaGo.domain
 - 여러 군데에서 재사용되는 개념이라면 변수로 정의해서 `@dimen/xxx`와 같이 사용
 - 그렇지 않다면 명시적으로 `16dp`와 같이 작성
 
-### Margin/Padding
+**Margin/Padding**
 
 | name format | 종류 |
 | --- | --- |
 | space_<NAME> | margin, padding |
-| <WHERE>_<DESCRIPTION>_<WHAT> | 특정 화면에서 위의 값을 따르지 않는경우 |
+| <WHERE><DESCRIPTION><WHAT> | 특정 화면에서 위의 값을 따르지 않는경우 |
 
 ## **String**
 
@@ -275,25 +281,24 @@ package com.festaGo.domain
 
 - name = `<ARRAY_NAME>_array`
 
-### 예시
+**예시**
 
 - `main_permission_dialog_camera_title`: 카메라권한을 요구하는 Dialog의 제목
 - `main_permission_dialog_camera_description`: 카메라권한을 요구하는 Dialog의 설명내용
 - `all_yes`: 네
 - `all_ok_understand`: 여러 Dialog에서 `네, 알겠습니다`로 쓰이는 공통의 텍스트
 
-### 문단
+**문단**
 
-- 문단형태의 긴 문자열로 개행(`\\n`)이 필요한 경우, `\\n`을 다음줄의 앞에 쓴다.
+- 문단형태의 긴 문자열로 개행(`\\\\n`)이 필요한 경우, `\\\\n`을 다음줄의 앞에 쓴다.
 
 ```
  <string name="sample">문단 첫번째줄
-        \n문단 두번째줄
-        \n문단 세번째줄</string>
+        \\n문단 두번째줄
+        \\n문단 세번째줄</string>
+
 ```
 
-## **기타 규칙**
-
-### 상수
+## 상수
 
 - 모두 대문자로 SNAKE_CASE 로 작성한다.
