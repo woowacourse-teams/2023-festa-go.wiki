@@ -17,7 +17,7 @@ getTicket(context: Context, hashId: Int): Ticket
 loadTicket(context: Context, hashId: Int, listener: TicketListener): Unit
 ```
 
-### Key
+**Key**
 
 - Key-Value로 활용되는 컴포넌트들의 Key는 `val KEY_XXX: String`로 정의한다.
 - Key로 정의된 이름의 String값은 동일하게 맞춰준다.
@@ -26,8 +26,6 @@ loadTicket(context: Context, hashId: Int, listener: TicketListener): Unit
 const val KEY_HASH_ID = "KEY_HASH_ID"
 const val KEY_TICKET = "KEY_TICKET"
 ```
-
-### Key with Activity/Fragment
 
 ### Activity
 
