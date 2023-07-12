@@ -1,5 +1,3 @@
-[[6.29] 킥오프 미팅](https://github.com/woowacourse-teams/2023-festa-go/wiki/%5B6.29%5D-%ED%82%A5%EC%98%A4%ED%94%84-%EB%AF%B8%ED%8C%85)
-
 
 ## 🎉 축제 스태프를 소개합니다
 |![](https://avatars.githubusercontent.com/u/103228463?v=4&size=100)|![](https://avatars.githubusercontent.com/u/116627736?v=4&size=100)|![](https://avatars.githubusercontent.com/u/71129059?v=4&size=100)|![](https://avatars.githubusercontent.com/u/100915276?v=4&size=100)|![](https://avatars.githubusercontent.com/u/108349655?v=4&size=100)|![](https://avatars.githubusercontent.com/u/67777523?v=4&size=100)|![](https://avatars.githubusercontent.com/u/37167652?v=4&size=100)|
