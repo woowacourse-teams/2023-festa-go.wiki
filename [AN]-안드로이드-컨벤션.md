@@ -209,6 +209,7 @@ package com.festaGo.domain
 | et | EditText |
 | nsv | NestedScrollView |
 | switch | Switch |
+| btn | Button |
 
 ## **Drawable**
 
