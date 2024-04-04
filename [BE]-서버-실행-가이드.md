@@ -27,6 +27,11 @@ spring:
     web:
       pageable:
         one-indexed-parameters: true
+  mvc:
+    throw-exception-if-no-handler-found: true # RequestMapping에 등록되지 않았지만, 인터셉터가 적용되는 경로 접근 시 500 응답 방지
+  web:
+    resources:
+      add-mappings: false # RequestMapping에 등록되지 않았지만, 인터셉터가 적용되는 경로 접근 시 500 응답 방지
 
 logging:
   file:
@@ -37,6 +42,10 @@ logging:
         orm:
           jdbc:
             bind: trace
+      springframework:
+        web:
+          servlet:
+            PageNotFound: off # 잘못된 경로 접근 시 WARN 로그 방지
 
 festago:
   # QR 코드 인증을 위한 JWT HMAC SHA 코드
